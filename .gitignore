@@ -28,3 +28,13 @@ dist/
 *.pdf
 .DS_Store
 Thumbs.db
+*.npy
+*.h5
+*.h5ad
+*.npz
+!figures/fig1/data/kernels.npz
+!figures/fig1/data/pbmc.npz
+!figures/fig1/data/pbmc_projection.npz
+!figures/overview.png
+rerun/
+experiments/cdrp/run/

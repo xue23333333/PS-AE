@@ -1,0 +1,6 @@
+# CPU analysis and plotting. See the experiment READMEs for training dependencies.
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+Pillow>=9.1

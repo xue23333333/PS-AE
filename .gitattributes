@@ -1,0 +1,10 @@
+# Preserve the byte-level checksums of the archived analysis inputs.
+*.csv -text whitespace=cr-at-eol
+*.npz binary
+*.gz binary
+*.png binary
+*.json -text whitespace=cr-at-eol
+*.txt text eol=lf
+*.md text eol=lf
+*.sha256 text eol=lf
+*.py text eol=lf
