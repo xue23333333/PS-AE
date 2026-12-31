@@ -36,6 +36,13 @@ For just the numerical and statistical checks, run `python verify.py`. Each run 
 * The PBMC workflow uses processed matrices from [scTopoGAN](https://github.com/AkashCiel/scTopoGAN). The [input checksums](experiments/single_cell/inputs.sha256) identify the reference files.
 * The image workflow uses [BBBC047](https://bbbc.broadinstitute.org/BBBC047) and [Rosetta](https://broad.io/rosetta/). See the [CDRP input specification](experiments/cdrp) for the prepared arrays, split indices and required [MorphDiff](https://github.com/biomap-research/MorphDiff) dependency.
 
-This repository contains analysis tables, plotting inputs and portable training scripts. The original assay matrices, image crops, expression arrays and trained checkpoints are omitted. Figures 1f and 4a require external image archives. The CPU checks verify archived results. Full GPU retraining with the portable scripts remains unverified.
+### Inference weights
+
+Check the Assets list on each release for the files currently available. Model files are distributed separately from the Git checkout.
+
+* [PBMC generator snapshots](https://github.com/xue23333333/PS-AE/releases/tag/pbmc-snapshots-v1) contains 800 intermediate ATAC-to-RNA generator state dictionaries at the archived checkpoint labelled 400. Use `torch.load(path, map_location="cpu", weights_only=True)["Full/AE/0/0"]` for the first example. Keys follow `cohort/method/ae/gan` in [runs.csv](experiments/single_cell/data/runs.csv). These snapshots cannot reproduce the final 500-epoch scores on their own.
+* [CDRP inference weights](https://github.com/xue23333333/PS-AE/releases/tag/cdrp-inference-v1) are being added in batches. Use `vae_<arm>_s<seed>.pt` and `dm_<arm>_s<seed>.pt` with the matching `--vae` and `--diffusion` arguments in the [sampling workflow](experiments/cdrp). The diffusion state uses the 30k EMA parameters for inference. For shared VAE scoring, place `vae_shared_base_s0.pt` at `$CDRP_WORK/line1_runs/base_s0/checkpoints/step020000.pt` in a fresh evaluation workspace. Exported files omit optimizer state and cannot resume training. Their file hashes differ from the source checkpoint hashes.
+
+The original assay matrices, image crops and expression arrays are omitted. Figures 1f and 4a require external image archives. The CPU checks verify archived results. Full GPU retraining with the portable scripts remains unverified.
 
 Third-party notices are included with the [loss modules](psae), [single-cell workflow](experiments/single_cell/notices) and [image workflow](experiments/cdrp/training/LICENSE-TopoAE.txt). The source datasets retain their providers' terms.
